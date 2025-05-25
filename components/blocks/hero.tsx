@@ -58,6 +58,22 @@ export const Hero = ({ data }: { data: PageBlocksHero }) => {
     <Section background={data.background!}>
       <div className="text-center sm:mx-auto lg:mr-auto lg:mt-0">
 
+      {data.image && (
+        <AnimatedGroup
+          variants={transitionVariants}>
+          <div className="relative -mr-56 mt-8 overflow-hidden px-2 sm:mr-0 sm:mt-12 md:mt-20 max-w-full"
+            data-tina-field={tinaField(data, 'image')}>
+            <div
+              aria-hidden
+              className="bg-linear-to-b absolute inset-0 z-10 from-transparent from-35% pointer-events-none"
+              style={gradientStyle}
+            />
+            <div className="inset-shadow-2xs ring-background dark:inset-shadow-white/20 bg-background relative mx-auto max-w-6xl overflow-hidden rounded-2xl border p-4 shadow-lg shadow-zinc-950/15 ring-1">
+              <ImageBlock image={data.image} />
+            </div>
+          </div>
+        </AnimatedGroup>
+      )}
         {data.headline && (
           <div data-tina-field={tinaField(data, 'headline')}>
             <TextEffect
@@ -106,23 +122,6 @@ export const Hero = ({ data }: { data: PageBlocksHero }) => {
           ))}
         </AnimatedGroup>
       </div>
-
-      {data.image && (
-        <AnimatedGroup
-          variants={transitionVariants}>
-          <div className="relative -mr-56 mt-8 overflow-hidden px-2 sm:mr-0 sm:mt-12 md:mt-20 max-w-full"
-            data-tina-field={tinaField(data, 'image')}>
-            <div
-              aria-hidden
-              className="bg-linear-to-b absolute inset-0 z-10 from-transparent from-35% pointer-events-none"
-              style={gradientStyle}
-            />
-            <div className="inset-shadow-2xs ring-background dark:inset-shadow-white/20 bg-background relative mx-auto max-w-6xl overflow-hidden rounded-2xl border p-4 shadow-lg shadow-zinc-950/15 ring-1">
-              <ImageBlock image={data.image} />
-            </div>
-          </div>
-        </AnimatedGroup>
-      )}
     </Section>
   )
 };
@@ -181,6 +180,29 @@ export const heroBlockSchema: Template = {
   fields: [
     sectionBlockSchemaField as any,
     {
+      type: 'object',
+      label: 'Image',
+      name: 'image',
+      fields: [
+        {
+          name: 'src',
+          label: 'Image Source',
+          type: 'image',
+        },
+        {
+          name: 'alt',
+          label: 'Alt Text',
+          type: 'string',
+        },
+        {
+          name: 'videoUrl',
+          label: 'Video URL',
+          type: 'string',
+          description: 'If using a YouTube video, make sure to use the embed version of the video URL',
+        }
+      ],
+    },
+    {
       type: 'string',
       label: 'Headline',
       name: 'headline',
@@ -225,29 +247,6 @@ export const heroBlockSchema: Template = {
           name: 'link',
           type: 'string',
         },
-      ],
-    },
-    {
-      type: 'object',
-      label: 'Image',
-      name: 'image',
-      fields: [
-        {
-          name: 'src',
-          label: 'Image Source',
-          type: 'image',
-        },
-        {
-          name: 'alt',
-          label: 'Alt Text',
-          type: 'string',
-        },
-        {
-          name: 'videoUrl',
-          label: 'Video URL',
-          type: 'string',
-          description: 'If using a YouTube video, make sure to use the embed version of the video URL',
-        }
       ],
     },
   ],
